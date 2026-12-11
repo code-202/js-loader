@@ -1,6 +1,6 @@
 import * as React from 'react';
-import * as LoaderRequest from './loader-request';
-import { ContentStrategy } from './manager';
+import * as LoaderRequest from './loader-request.js';
+import { ContentStrategy } from './manager.js';
 interface Props {
     loadingInformation: LoaderRequest.Informations;
     waiting?: string | false;

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import cn from 'classnames'
-import Icon from '@mdi/react'
+import { Icon } from '@mdi/react'
 import { mdiLoading } from '@mdi/js'
 
 export type Size = 'sm' | 'md' | 'lg' | 'xl'

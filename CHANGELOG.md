@@ -1,0 +1,33 @@
+# Changelog
+
+## 4.0.0 — Breaking changes
+
+### Changed
+
+- **Output format is now ESM only.** The published `build/` files use `import`/`export`
+  and no longer use `require()`. Relative imports in the build carry explicit `.js` extensions.
+- **`mobx`, `mobx-react` and `react` are now peer dependencies** (`mobx ^7`, `mobx-react ^10`,
+  `react ^19`) instead of regular dependencies. Consumers must install them themselves, so the
+  application and the library share a single copy of each. This fixes the runtime error
+  `Cannot set properties of undefined (setting 'NaN')` raised in `reportObserved`
+  when two copies of mobx were bundled.
+- `package.json` now declares `"type": "module"`, an `exports` map (`types`, `import`, `default`),
+  `types`, `module` and `files: ["build"]`.
+
+### Compatibility
+
+- The public API (exports, names and signatures) is unchanged.
+- **No CommonJS build is published anymore.** `require('@code-202/loader')` is not supported;
+  use `import`. Consumers bundled with webpack, Vite, or Node ESM are not affected.
+- Deep imports (`@code-202/loader/build/...`) are no longer reachable because of the `exports` map.
+  Import from the package root instead.
+
+### Migration
+
+```bash
+yarn add @code-202/loader@^4 mobx@^7 mobx-react@^10 react@^19
+```
+
+## 3.0.0
+
+- `mobx` in `dependencies`; CommonJS build.

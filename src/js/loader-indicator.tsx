@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { observer } from 'mobx-react'
-import * as LoaderRequest from './loader-request'
-import LoadingScreen from './loading-screen'
+import * as LoaderRequest from './loader-request.js'
+import LoadingScreen from './loading-screen.js'
 import cn from 'classnames'
-import { Manager, ContentStrategy } from './manager'
+import { Manager, ContentStrategy } from './manager.js'
 
 interface Props {
     loadingInformation: LoaderRequest.Informations,

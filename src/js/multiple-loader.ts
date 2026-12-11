@@ -1,5 +1,5 @@
 import { computed, makeAutoObservable } from 'mobx';
-import { Informations, Status } from './loader-request';
+import { Informations, Status } from './loader-request.js';
 
 export class MultipleLoader implements Informations {
     protected loaders: Informations[]

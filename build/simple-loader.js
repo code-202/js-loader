@@ -1,12 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SimpleLoader = void 0;
-const agent_1 = require("@code-202/agent");
-const custom_loader_1 = require("./custom-loader");
-class SimpleLoader extends custom_loader_1.CustomLoader {
+import { BasicRequest } from '@code-202/agent';
+import { CustomLoader } from './custom-loader.js';
+export class SimpleLoader extends CustomLoader {
     constructor(url, autoLoad = true) {
-        super(new agent_1.BasicRequest(url), autoLoad);
+        super(new BasicRequest(url), autoLoad);
     }
 }
-exports.SimpleLoader = SimpleLoader;
 //# sourceMappingURL=simple-loader.js.map

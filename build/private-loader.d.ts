@@ -1,6 +1,6 @@
 import { Request } from '@code-202/agent';
 import { Normalizable, Denormalizable } from '@code-202/serializer';
-import * as LoaderRequest from './loader-request';
+import * as LoaderRequest from './loader-request.js';
 export declare class PrivateLoader implements LoaderRequest.Informations, Normalizable<PrivateLoaderNormalized>, Denormalizable<PrivateLoaderNormalized> {
     status: LoaderRequest.Status;
     progress: number;

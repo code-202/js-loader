@@ -1,6 +1,6 @@
 import { Request } from '@code-202/agent'
 import { Normalizable, Denormalizable } from '@code-202/serializer'
-import * as LoaderRequest from './loader-request'
+import * as LoaderRequest from './loader-request.js'
 import { makeObservable, observable, action } from 'mobx'
 
 export class PrivateLoader implements LoaderRequest.Informations, Normalizable<PrivateLoaderNormalized>, Denormalizable<PrivateLoaderNormalized> {

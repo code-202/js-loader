@@ -1,16 +1,13 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.MultipleLoader = void 0;
-const mobx_1 = require("mobx");
-class MultipleLoader {
+import { computed, makeAutoObservable } from 'mobx';
+export class MultipleLoader {
     loaders;
     constructor(loaders = []) {
         this.loaders = loaders;
-        (0, mobx_1.makeAutoObservable)({
-            status: mobx_1.computed,
-            errors: mobx_1.computed,
-            progress: mobx_1.computed,
-            uploadProgress: mobx_1.computed,
+        makeAutoObservable({
+            status: computed,
+            errors: computed,
+            progress: computed,
+            uploadProgress: computed,
         });
     }
     addLoader(loader) {
@@ -69,5 +66,4 @@ class MultipleLoader {
         return p;
     }
 }
-exports.MultipleLoader = MultipleLoader;
 //# sourceMappingURL=multiple-loader.js.map

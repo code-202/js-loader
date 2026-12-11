@@ -1,5 +1,5 @@
 import { BasicRequest } from '@code-202/agent'
-import { CustomLoader } from './custom-loader'
+import { CustomLoader } from './custom-loader.js'
 
 export class SimpleLoader extends CustomLoader {
 

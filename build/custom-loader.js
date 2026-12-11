@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CustomLoader = void 0;
-const private_loader_1 = require("./private-loader");
-class CustomLoader extends private_loader_1.PrivateLoader {
+import { PrivateLoader } from './private-loader.js';
+export class CustomLoader extends PrivateLoader {
     constructor(request, autoLoad = true) {
         super(request);
         if (autoLoad) {
@@ -19,5 +16,4 @@ class CustomLoader extends private_loader_1.PrivateLoader {
         return this._request.send();
     }
 }
-exports.CustomLoader = CustomLoader;
 //# sourceMappingURL=custom-loader.js.map

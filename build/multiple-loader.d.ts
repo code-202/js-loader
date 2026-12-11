@@ -1,4 +1,4 @@
-import { Informations, Status } from './loader-request';
+import { Informations, Status } from './loader-request.js';
 export declare class MultipleLoader implements Informations {
     protected loaders: Informations[];
     constructor(loaders?: Informations[]);

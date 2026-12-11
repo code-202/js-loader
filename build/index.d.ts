@@ -1,12 +1,12 @@
-import { CustomLoader } from './custom-loader';
-import { JsonLoader } from './json-loader';
-import Loader from './loader';
-import LoaderIndicator from './loader-indicator';
-import * as LoaderRequest from './loader-request';
-import LoadingScreen from './loading-screen';
-import * as Manager from './manager';
-import { MultipleLoader } from './multiple-loader';
-import { PrivateLoader } from './private-loader';
-import { SimpleLoader } from './simple-loader';
+import { CustomLoader } from './custom-loader.js';
+import { JsonLoader } from './json-loader.js';
+import Loader from './loader.js';
+import LoaderIndicator from './loader-indicator.js';
+import * as LoaderRequest from './loader-request.js';
+import LoadingScreen from './loading-screen.js';
+import * as Manager from './manager.js';
+import { MultipleLoader } from './multiple-loader.js';
+import { PrivateLoader } from './private-loader.js';
+import { SimpleLoader } from './simple-loader.js';
 export { CustomLoader, JsonLoader, Loader, LoaderIndicator, LoaderRequest, LoadingScreen, Manager, MultipleLoader, PrivateLoader, SimpleLoader };
 //# sourceMappingURL=index.d.ts.map

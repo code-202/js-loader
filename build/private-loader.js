@@ -1,26 +1,23 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PrivateLoader = void 0;
-const mobx_1 = require("mobx");
-class PrivateLoader {
+import { makeObservable, observable, action } from 'mobx';
+export class PrivateLoader {
     status;
     progress;
     uploadProgress;
     errors;
     _request;
     constructor(request) {
-        (0, mobx_1.makeObservable)(this, {
-            status: mobx_1.observable,
-            progress: mobx_1.observable,
-            uploadProgress: mobx_1.observable,
-            errors: mobx_1.observable,
+        makeObservable(this, {
+            status: observable,
+            progress: observable,
+            uploadProgress: observable,
+            errors: observable,
         });
         this.status = 'waiting';
         this.progress = 0;
         this.uploadProgress = 0;
         this.errors = [];
         this._request = request;
-        this._request.onProgress((0, mobx_1.action)((progress, direction) => {
+        this._request.onProgress(action((progress, direction) => {
             if (direction === 'down') {
                 this.progress = progress;
             }
@@ -28,7 +25,7 @@ class PrivateLoader {
                 this.uploadProgress = progress;
             }
         }));
-        this._request.onStatusChange((0, mobx_1.action)((status) => {
+        this._request.onStatusChange(action((status) => {
             this.status = status;
             this.errors.splice(0);
             if (status === 'error') {
@@ -60,5 +57,4 @@ class PrivateLoader {
         }
     }
 }
-exports.PrivateLoader = PrivateLoader;
 //# sourceMappingURL=private-loader.js.map
