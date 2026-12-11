@@ -1,7 +1,5 @@
 import * as React from 'react'
 import cn from 'classnames'
-import { Icon } from '@mdi/react'
-import { mdiLoading } from '@mdi/js'
 
 export type Size = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -23,7 +21,7 @@ export default class LoadingScreen extends React.Component<Props, State> {
             <div className={cn('loading-screen', 'text-center', className)}>
                 <div className="loading-screen-indicator">
                     {(progress === 0 || progress === undefined) ? (
-                        <Icon path={mdiLoading} size={this.determineIconSize(size)} spin={true} />
+                        this.renderIcon(size)
                     ) : (
                         <div className="progress" style={{ height: '1px' }}>
                             <div className={cn('progress-bar', 'bg-primary')} role="progressbar" style={{ width: progress + '%' }}></div>
@@ -32,6 +30,14 @@ export default class LoadingScreen extends React.Component<Props, State> {
                 </div>
             </div>
         )
+    }
+
+    protected renderIcon(size?: Size): React.ReactNode {
+        return <i
+            className="mdi mdi-loading mdi-spin"
+            style={{ fontSize: `${this.determineIconSize(size)}em` }}
+            aria-hidden="true"
+        ></i>
     }
 
     protected determineIconSize(size?: Size): number {

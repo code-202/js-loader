@@ -9,6 +9,7 @@ interface State {
 }
 export default class LoadingScreen extends React.Component<Props, State> {
     render(): React.JSX.Element;
+    protected renderIcon(size?: Size): React.ReactNode;
     protected determineIconSize(size?: Size): number;
 }
 export {};

@@ -11,6 +11,9 @@
   application and the library share a single copy of each. This fixes the runtime error
   `Cannot set properties of undefined (setting 'NaN')` raised in `reportObserved`
   when two copies of mobx were bundled.
+- **`@mdi/react` and `@mdi/js` are removed.** The loading spinner is now a `<i class="mdi mdi-loading mdi-spin">`
+  element, like the other indicators. The application must load the Material Design Icons font CSS
+  (`@mdi/font/css/materialdesignicons.css` or equivalent). The spinner size is kept through `font-size` in em.
 - `package.json` now declares `"type": "module"`, an `exports` map (`types`, `import`, `default`),
   `types`, `module` and `files: ["build"]`.
 
