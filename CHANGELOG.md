@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.0.2
+
+### Fixed
+
+- The source maps in `build/` now embed their sources (`sourcesContent`), and the `src/` folder is published
+  with the package. Bundlers such as webpack no longer warn `Failed to parse source map` for this package,
+  and debugging works without the sources on disk.
+
+### Compatibility
+
+- No API change.
+
 ## 4.0.0 — Breaking changes
 
 ### Changed
